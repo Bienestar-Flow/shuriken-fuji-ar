@@ -1,0 +1,26 @@
+{
+  "name": "shuriken-fuji-ar",
+  "version": "1.0.0",
+  "description": "AR: a red-and-black shuriken flies in front of Mt. Fuji and cherry blossoms when a red origami is shown (Three.js + Vite)",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "sheet": "node tools/make-sheet.mjs",
+    "template": "node tools/make-markers-only.mjs",
+    "test": "node tools/test-detect.mjs",
+    "preview:bg": "node tools/preview-backdrop.mjs",
+    "preview:shuriken": "node tools/preview-shuriken.mjs"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "@vitejs/plugin-basic-ssl": "^1.1.0",
+    "sharp": "^0.33.0",
+    "@napi-rs/canvas": "^0.1.60"
+  }
+}

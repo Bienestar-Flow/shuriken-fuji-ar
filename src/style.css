@@ -1,0 +1,35 @@
+:root { --ink: #5a2a40; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #14113a; }
+#cam, #sky, #sakura, #stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+#cam { object-fit: cover; z-index: 0; }
+/* backdrop layers: far (sky + Fuji) and near (blossom branches, softly blurred); both sit behind the 3D shuriken */
+#sky, #sakura { opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
+#sky { z-index: 1; }
+#sakura { z-index: 2; filter: blur(3px); }
+#stage { z-index: 3; }
+#stage canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#speed { position: fixed; inset: -30%; z-index: 4; opacity: 0; pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,0) 0deg 3deg, rgba(255,226,222,.6) 3.3deg 3.7deg, rgba(255,255,255,0) 4deg 8.5deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 14%, #000 62%); mask-image: radial-gradient(circle at 50% 50%, transparent 14%, #000 62%); }
+#flash { position: fixed; inset: 0; z-index: 5; opacity: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #fff 0%, rgba(255,214,204,.96) 28%, rgba(255,70,55,.62) 68%, rgba(255,0,0,0) 100%); }
+#hint, #debug {
+  position: fixed; left: 50%; transform: translateX(-50%); margin: 0; max-width: 90vw; text-align: center; pointer-events: none; z-index: 6;
+  font: 500 14px/1.6 "Hiragino Sans", "Yu Gothic", "Helvetica Neue", Arial, sans-serif; color: var(--ink);
+  background: rgba(255,255,255,.85); backdrop-filter: blur(6px); border-radius: 14px; padding: 8px 16px;
+}
+#hint { top: calc(16px + env(safe-area-inset-top, 0px)); }
+#hint:empty, #debug:empty { display: none; }
+#debug { top: calc(70px + env(safe-area-inset-top, 0px)); font: 12px/1.5 ui-monospace, monospace; text-align: left; white-space: pre; }
+.ui { position: fixed; z-index: 6; left: 50%; transform: translateX(-50%); bottom: calc(22px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 12px; }
+button {
+  font: 600 14px/1 "Helvetica Neue", Arial, "Hiragino Sans", sans-serif; letter-spacing: .08em; color: var(--ink);
+  background: rgba(255,255,255,.82); backdrop-filter: blur(6px); border: 1px solid rgba(190,60,80,.55);
+  border-radius: 999px; padding: 13px 24px; min-width: 104px; cursor: pointer;
+}
+button:focus-visible { outline: 2px solid #c8344f; outline-offset: 3px; }
+button:disabled { opacity: .45; cursor: default; }
+button.ready { box-shadow: 0 0 16px rgba(255,70,70,.85); }
+[hidden] { display: none !important; }
+body.preview #cam { display: none; }
